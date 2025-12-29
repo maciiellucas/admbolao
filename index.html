@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin | Bolão</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #10b981; 
+            --primary-hover: #34d399; 
+            --bg: #0b0f1a; 
+            --card-bg: #161b2c; 
+            --input-bg: #1f2937;
+            --text-main: #f9fafb; 
+            --text-dim: #9ca3af; 
+            --danger: #ef4444; 
+            --accent: #3b82f6;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * { box-sizing: border-box; transition: all 0.2s ease; }
+
+        body { 
+            background: var(--bg); 
+            color: var(--text-main); 
+            font-family: 'Inter', sans-serif; 
+            margin: 0; 
+            padding: 10px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* TELA DE ACESSO */
+        #login-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1e1b4b 0%, #05070a 100%);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center; z-index: 9999;
+            padding: 20px;
+        }
+        .login-card { 
+            background: rgba(10, 15, 30, 0.9); 
+            backdrop-filter: blur(20px);
+            padding: 45px; border-radius: 40px; 
+            text-align: center; border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 60px rgba(0, 0, 0, 1);
+            max-width: 450px; width: 100%;
+        }
+        .login-card h2 { color: #fff; font-weight: 800; letter-spacing: 2px; margin-bottom: 20px; }
+        
+        .enigma-box {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 3px solid #ef4444;
+        }
+        .enigma-text { 
+            color: #d1d5db; 
+            font-size: 0.9rem; 
+            font-style: italic; 
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .login-input { 
+            background: #000; border: 1px solid #334155; 
+            color: #ef4444; padding: 15px; border-radius: 12px; text-align: center; 
+            font-size: 28px; width: 100%; outline: none; margin-bottom: 8px;
+            letter-spacing: 8px; font-family: monospace;
+            box-shadow: inset 0 0 10px rgba(239, 68, 68, 0.2);
+        }
+        .login-input:focus { border-color: #ef4444; box-shadow: 0 0 20px rgba(239, 68, 68, 0.3); }
+        
+        /* Estilo das bolinhas do placeholder */
+        .login-input::placeholder { color: #334155; letter-spacing: 8px; opacity: 1; }
+
+        .fake-hint {
+            color: #4b5563;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        /* DASHBOARD PRINCIPAL */
+        #admin-panel { display: none; flex: 1; }
+
+        .container { 
+            max-width: 1200px; 
+            margin: 20px auto; 
+            background: var(--card-bg); 
+            padding: 24px; 
+            border-radius: 24px; 
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; gap: 15px; }
+        
+        h2.gradient-text { 
+            font-weight: 800; 
+            font-size: 24px; 
+            background: linear-gradient(to right, #10b981, #3b82f6); 
+            -webkit-background-clip: text; 
+            background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            margin: 0; 
+        }
+
+        .btn-refresh { background: var(--primary); color: #fff; border: none; padding: 12px 20px; border-radius: 14px; cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); }
+        .btn-refresh:hover { transform: scale(1.05); background: var(--primary-hover); }
+
+        .table-wrapper { overflow-x: auto; border-radius: 16px; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+        th { text-align: left; padding: 16px; color: var(--text-dim); font-size: 12px; text-transform: uppercase; font-weight: 600; }
+        tr.row-item td { background: rgba(255, 255, 255, 0.03); padding: 16px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        tr.row-item td:first-child { border-left: 1px solid var(--border); border-radius: 16px 0 0 16px; }
+        tr.row-item td:last-child { border-right: 1px solid var(--border); border-radius: 0 16px 16px 0; }
+
+        .input-nome { background: var(--input-bg); border: 1px solid transparent; color: #fff; padding: 10px 14px; border-radius: 10px; width: 100%; font-weight: 500; }
+        .select-status { background: var(--input-bg); color: #fff; border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+
+        .actions { display: flex; gap: 8px; }
+        .btn-salvar { background: var(--accent); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+        .btn-salvar:hover { background: #60a5fa; box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); }
+        .btn-del { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.2); padding: 10px; border-radius: 10px; cursor: pointer; }
+        .btn-del:hover { background: var(--danger); color: #fff; }
+
+        .data-hora { font-size: 12px; line-height: 1.4; color: var(--text-dim); }
+        .data-hora b { color: var(--text-main); display: block; }
+
+        @media (max-width: 768px) {
+            .header { flex-direction: column; text-align: center; }
+            table thead { display: none; }
+            tr.row-item { display: block; margin-bottom: 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 20px; padding: 10px 0; }
+            tr.row-item td { display: flex; justify-content: space-between; align-items: center; border: none !important; padding: 12px 16px; background: transparent; }
+            tr.row-item td::before { content: attr(data-label); color: var(--text-dim); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+            .input-nome { width: 65%; }
+            .actions { width: 100%; justify-content: center; margin-top: 10px; border-top: 1px solid var(--border); padding-top: 15px; }
+        }
+
+        .loading { text-align: center; padding: 60px; color: var(--text-dim); }
+        .spin { animation: rotate 2s linear infinite; }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        
+        footer { text-align: center; padding: 20px; margin-top: auto; }
+    </style>
+</head>
+<body>
+
+<div id="login-screen">
+    <div class="login-card">
+        <h2>SISTEMA BLOQUEADO</h2>
+        
+        <div class="enigma-box">
+            <p class="enigma-text">
+                "O relógio de pêndulo parou no nascimento do eclipse. <br><br>
+                A primeira unidade é o início do nada, <br>
+                o infinito curvado vem em seguida, <br>
+                o vazio circular observa o centro, <br>
+                e a mão cheia perdeu todos os dedos, exceto um."
+            </p>
+        </div>
+
+        <input type="password" id="pass" class="login-input" placeholder="••••••" oninput="verificarSenha()">
+        
+        <p class="fake-hint">⚠️ A senha deve conter 6 dígitos ou mais com caracteres especiais</p>
+
+        <p style="color: rgba(255,255,255,0.2); font-size: 0.75rem; font-weight: 600; margin-top: 10px;">
+            &copy; 2025 | Maciel Poppe
+        </p>
+    </div>
+</div>
+
+<div id="admin-panel">
+    <div class="container">
+        <div class="header">
+            <h2 class="gradient-text">Dashboard Admin</h2>
+            <button class="btn-refresh" onclick="carregar()">
+                <span id="refresh-icon">🔄</span> ATUALIZAR LISTA
+            </button>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data e Hora</th>
+                        <th>Apostador</th>
+                        <th>Cotas</th>
+                        <th>Status</th>
+                        <th style="text-align: center;">Gerenciar</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelaCorpo">
+                    <tr><td colspan="5" class="loading">Sincronizando registros...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <p style="color: var(--text-dim); font-size: 0.8rem;">&copy; 2025 | Maciel Poppe</p>
+    </footer>
+</div>
+
+<script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQqRn2UM1-LtduEkKe9_E0K6jnVJZFL0WVS4uD1HpGvYdR2JTJyb9tg3EFTg8fx6NI9Q/exec";
+
+    function verificarSenha() {
+        const p = document.getElementById('pass').value;
+        // Senha real continua sendo 1805
+        if (p === "@1805") {
+            document.getElementById('login-screen').style.opacity = '0';
+            document.getElementById('login-screen').style.pointerEvents = 'none';
+            setTimeout(() => {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+                carregar();
+            }, 500);
+        }
+    }
+
+    async function carregar() {
+        const corpo = document.getElementById('tabelaCorpo');
+        const icon = document.getElementById('refresh-icon');
+        icon.classList.add('spin');
+        corpo.innerHTML = "<tr><td colspan='5' class='loading'>Sincronizando com a nuvem...</td></tr>";
+        
+        try {
+            const response = await fetch(`${SCRIPT_URL}?action=read`);
+            const dados = await response.json();
+            corpo.innerHTML = "";
+            dados.forEach((row, index) => {
+                const dataObj = new Date(row[0]);
+                const dataF = dataObj.toLocaleDateString('pt-BR');
+                const horaF = dataObj.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+                const tr = document.createElement('tr');
+                tr.className = "row-item";
+                tr.innerHTML = `
+                    <td data-label="Data/Hora" class="data-hora"><b>${dataF}</b>${horaF}</td>
+                    <td data-label="Nome"><input type="text" class="input-nome" id="nome-${index}" value="${row[1]}"></td>
+                    <td data-label="Cotas" style="font-weight: 700; color: var(--primary-light)">${row[3]}</td>
+                    <td data-label="Status">
+                        <select class="select-status" id="status-${index}">
+                            <option value="Pendente" ${row[6] === 'Pendente' ? 'selected' : ''}>Pendente</option>
+                            <option value="Pago" ${row[6] === 'Pago' ? 'selected' : ''}>Pago</option>
+                        </select>
+                    </td>
+                    <td class="actions">
+                        <button class="btn-salvar" onclick="confirmarAlteracao(${index})">SALVAR</button>
+                        <button class="btn-del" onclick="excluir(${index})">🗑️</button>
+                    </td>
+                `;
+                corpo.appendChild(tr);
+            });
+        } catch (error) {
+            corpo.innerHTML = "<tr><td colspan='5' class='loading' style='color:var(--danger)'>Falha na conexão.</td></tr>";
+        } finally { icon.classList.remove('spin'); }
+    }
+
+    function confirmarAlteracao(linha) {
+        const nome = document.getElementById(`nome-${linha}`).value;
+        const status = document.getElementById(`status-${linha}`).value;
+        if (!confirm(`Deseja salvar as alterações de "${nome}"?`)) return;
+        new Image().src = `${SCRIPT_URL}?action=update&linha=${linha}&coluna=1&valor=${encodeURIComponent(nome)}`;
+        setTimeout(() => {
+            new Image().src = `${SCRIPT_URL}?action=update&linha=${linha}&coluna=6&valor=${status}`;
+            alert("✅ Dados salvos com sucesso!");
+            carregar();
+        }, 400);
+    }
+
+    function excluir(linha) {
+        const nome = document.getElementById(`nome-${linha}`).value;
+        if (confirm(`⚠️ deseja realmente excluir a aposta de "${nome}"?`)) {
+            new Image().src = `${SCRIPT_URL}?action=delete&linha=${linha}`;
+            setTimeout(() => { alert("🗑️ Registro removido!"); carregar(); }, 500);
+        }
+    }
+</script>
+</body>
+</html>
