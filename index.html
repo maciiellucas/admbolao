@@ -254,6 +254,41 @@
             .part-toggle { padding: 12px; }
         }
         @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+
+        /* ===== Tema do painel = estilo e cores da tela de login ===== */
+        #admin-panel::before { background: radial-gradient(circle at center, #1e1b4b 0%, #05070a 100%); }
+        #admin-panel :focus-visible { outline: 2px solid #ef4444; }
+        .adm { background: rgba(10, 15, 30, 0.9); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+               border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 40px; box-shadow: 0 0 60px rgba(0, 0, 0, 1); }
+        .adm-marca { padding: 4px 0 4px 12px; border-left: 3px solid #ef4444; }
+        h2.gradient-text { background: none; -webkit-text-fill-color: #fff; color: #fff; letter-spacing: 2px; text-transform: uppercase; font-size: 22px; }
+        .adm-sub { color: #9ca3af; letter-spacing: 2px; }
+        .adm-botoes { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn-refresh { background: linear-gradient(180deg, #4f46e5, #3730a3); box-shadow: 0 6px 16px rgba(79,70,229,0.30); }
+        .btn-refresh:hover { background: linear-gradient(180deg, #6366f1, #4338ca); }
+        .btn-sair { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 14px; cursor: pointer;
+                    font-weight: 800; font-size: 13px; letter-spacing: .5px; color: #fca5a5; background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.5); }
+        .btn-sair:hover { background: #ef4444; color: #fff; transform: translateY(-2px); }
+        .btn-salvar { background: linear-gradient(180deg, #4f46e5, #3730a3); }
+        .btn-salvar:hover:not(:disabled) { background: linear-gradient(180deg, #6366f1, #4338ca); }
+        .kpi, .part { background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.06); }
+        .part { border-radius: 24px; }
+        .reg { background: rgba(0,0,0,0.30); border-radius: 18px; }
+        .busca, .inp, .sel-status, .seg { background: #000; border-color: #334155; }
+        .busca:focus, .inp:focus { border-color: #ef4444; box-shadow: 0 0 20px rgba(239,68,68,0.3); }
+        .seg button.on { background: rgba(239,68,68,0.16); color: #fca5a5; }
+        .seg button.on[data-v="pagos"] { background: rgba(38,208,139,0.16); color: var(--pl); }
+        .seg button.on.pend { background: rgba(243,201,79,0.16); color: var(--ouro); }
+        .ini { background: #1e1b4b; color: #fff; border: 2px solid #ef4444; box-shadow: 0 0 14px rgba(239,68,68,0.35); }
+        .btn-link, .btn-recolher { color: #fca5a5; }
+        .btn-recolher { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.35); border-radius: 999px; font-size: 12.5px; font-weight: 700; padding: 8px 14px; min-height: 36px; cursor: pointer; }
+        .btn-recolher:hover { background: rgba(239,68,68,0.18); }
+        .painel-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; padding: 8px 2px; background: transparent; border: none; cursor: pointer;
+                         font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #9ca3af; }
+        .painel-toggle .seta2 { transition: transform .2s; font-size: 15px; }
+        .painel-toggle.recolhido .seta2 { transform: rotate(-90deg); }
+        .painel-toggle.recolhido + .kpis { display: none; }
+        @media (max-width: 420px) { .adm { border-radius: 28px; } .btn-refresh, .btn-sair { flex: 1; } }
     </style>
 </head>
 <body>
@@ -274,7 +309,7 @@
 
         <input type="password" id="pass" class="login-input" placeholder="••••••" oninput="verificarSenha()">
         
-        <p class="fake-hint">⚠️ A senha deve conter 6 dígitos ou mais com caracteres especiais</p>
+        <p class="fake-hint">⚠️ A senha deve conter 8 dígitos ou mais com caracteres especiais</p>
 
         <p style="color: rgba(255,255,255,0.2); font-size: 0.75rem; font-weight: 600; margin-top: 10px;">
             &copy; 2025 | Maciel Poppe
@@ -289,11 +324,15 @@
                 <h2 class="gradient-text">Dashboard Admin</h2>
                 <span class="adm-sub">Bolão · Pagamentos e jogos</span>
             </div>
-            <button class="btn-refresh" id="btnAtualizar" type="button">
-                <span id="refresh-icon">🔄</span> ATUALIZAR LISTA
-            </button>
+            <div class="adm-botoes">
+                <button class="btn-refresh" id="btnAtualizar" type="button">
+                    <span id="refresh-icon">🔄</span> ATUALIZAR LISTA
+                </button>
+                <button class="btn-sair" id="btnSair" type="button">🚪 SAIR</button>
+            </div>
         </header>
 
+        <button type="button" class="painel-toggle" id="btnResumo" aria-expanded="true"><span>Resumo geral</span><span class="seta2" aria-hidden="true">▾</span></button>
         <section class="kpis" id="kpis" aria-label="Indicadores"></section>
 
         <section class="toolbar" aria-label="Filtros">
@@ -312,7 +351,7 @@
             </div>
             <div class="resumo">
                 <span id="resumoFiltro"></span>
-                <button type="button" class="btn-link" id="btnRecolher">Recolher todos</button>
+                <button type="button" class="btn-recolher" id="btnRecolher">Recolher todos</button>
             </div>
         </section>
 
@@ -646,6 +685,18 @@
 
     /* ---------- Eventos ---------- */
     $('btnAtualizar').addEventListener('click', pedirAtualizar);
+
+    $('btnSair').addEventListener('click', () => {
+        const aviso = Object.keys(rascunho).length ? 'Há alterações não salvas. Deseja realmente sair e voltar ao início?' : 'Deseja realmente sair e voltar ao início?';
+        if (!confirm(aviso)) return;
+        window.location.href = 'https://maciiellucas.github.io/bolao/';
+    });
+
+    $('btnResumo').addEventListener('click', () => {
+        const b = $('btnResumo'), recolher = !b.classList.contains('recolhido');
+        b.classList.toggle('recolhido', recolher);
+        b.setAttribute('aria-expanded', String(!recolher));
+    });
 
     $('busca').addEventListener('input', e => {
         const antes = estado.busca.trim();
