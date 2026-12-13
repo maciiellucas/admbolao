@@ -87,67 +87,173 @@
         }
 
         /* DASHBOARD PRINCIPAL */
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+        [hidden] { display: none !important; }
+
         #admin-panel { display: none; flex: 1; }
 
-        .container { 
-            max-width: 1200px; 
-            margin: 20px auto; 
-            background: var(--card-bg); 
-            padding: 24px; 
-            border-radius: 24px; 
-            border: 1px solid var(--border);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        /* ===== Painel admin (tokens iguais aos demais projetos) ===== */
+        #admin-panel {
+            --p: #209869; --pl: #26d08b; --ouro: #f3c94f; --card: #1e293b; --fundo: #0f172a;
+            --dim: #94a3b8; --line: #334155; --txt: #f8fafc; --erro: #f87171;
+            min-width: 0; max-width: 100%;
+        }
+        #admin-panel::before {
+            content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+            background-color: var(--fundo);
+            background-image: radial-gradient(circle at 50% -10%, rgba(38,208,139,0.12), transparent 55%);
+        }
+        #admin-panel :focus-visible { outline: 2px solid var(--pl); outline-offset: 2px; }
+        #admin-panel button, #admin-panel select, #admin-panel input { font-family: inherit; }
+
+        .adm {
+            width: 100%; max-width: 1240px; min-width: 0; margin: 10px auto; padding: 18px 14px;
+            background: linear-gradient(180deg, rgba(38,208,139,0.07), rgba(38,208,139,0) 170px), var(--card);
+            border: 1px solid rgba(255,255,255,0.10); border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
         }
 
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; gap: 15px; }
-        
-        h2.gradient-text { 
-            font-weight: 800; 
-            font-size: 24px; 
-            background: linear-gradient(to right, #10b981, #3b82f6); 
-            -webkit-background-clip: text; 
-            background-clip: text; 
-            -webkit-text-fill-color: transparent; 
-            margin: 0; 
+        /* Topo */
+        .adm-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+        .adm-marca { min-width: 0; }
+        h2.gradient-text {
+            margin: 0; font-weight: 800; font-size: 24px; line-height: 1.1;
+            background: linear-gradient(to right, #26d08b, #3b82f6);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
         }
-
-        .btn-refresh { background: var(--primary); color: #fff; border: none; padding: 12px 20px; border-radius: 14px; cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); }
-        .btn-refresh:hover { transform: scale(1.05); background: var(--primary-hover); }
-
-        .table-wrapper { overflow-x: auto; border-radius: 16px; }
-        table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
-        th { text-align: left; padding: 16px; color: var(--text-dim); font-size: 12px; text-transform: uppercase; font-weight: 600; }
-        tr.row-item td { background: rgba(255, 255, 255, 0.03); padding: 16px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-        tr.row-item td:first-child { border-left: 1px solid var(--border); border-radius: 16px 0 0 16px; }
-        tr.row-item td:last-child { border-right: 1px solid var(--border); border-radius: 0 16px 16px 0; }
-
-        .input-nome { background: var(--input-bg); border: 1px solid transparent; color: #fff; padding: 10px 14px; border-radius: 10px; width: 100%; font-weight: 500; }
-        .select-status { background: var(--input-bg); color: #fff; border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; font-weight: 600; cursor: pointer; }
-
-        .actions { display: flex; gap: 8px; }
-        .btn-salvar { background: var(--accent); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; }
-        .btn-salvar:hover { background: #60a5fa; box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); }
-        .btn-del { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.2); padding: 10px; border-radius: 10px; cursor: pointer; }
-        .btn-del:hover { background: var(--danger); color: #fff; }
-
-        .data-hora { font-size: 12px; line-height: 1.4; color: var(--text-dim); }
-        .data-hora b { color: var(--text-main); display: block; }
-
-        @media (max-width: 768px) {
-            .header { flex-direction: column; text-align: center; }
-            table thead { display: none; }
-            tr.row-item { display: block; margin-bottom: 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 20px; padding: 10px 0; }
-            tr.row-item td { display: flex; justify-content: space-between; align-items: center; border: none !important; padding: 12px 16px; background: transparent; }
-            tr.row-item td::before { content: attr(data-label); color: var(--text-dim); font-size: 11px; font-weight: 700; text-transform: uppercase; }
-            .input-nome { width: 65%; }
-            .actions { width: 100%; justify-content: center; margin-top: 10px; border-top: 1px solid var(--border); padding-top: 15px; }
+        .adm-sub { display: block; margin-top: 6px; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--ouro); }
+        .btn-refresh {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+            padding: 10px 18px; border: none; border-radius: 14px; cursor: pointer; font-weight: 800; font-size: 13px; letter-spacing: .5px; color: #fff;
+            background: linear-gradient(180deg, #26c98a, #209869); box-shadow: 0 6px 16px rgba(32,152,105,0.30);
         }
-
-        .loading { text-align: center; padding: 60px; color: var(--text-dim); }
-        .spin { animation: rotate 2s linear infinite; }
+        .btn-refresh:hover { transform: translateY(-2px); background: linear-gradient(180deg, #34dc9b, #26b77f); }
+        .spin { animation: rotate 2s linear infinite; display: inline-block; }
         @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        
+
+        /* Indicadores */
+        .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+        .kpi { min-width: 0; padding: 12px 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; }
+        .kpi small { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--dim); }
+        .kpi b { display: block; margin-top: 4px; font-size: 22px; line-height: 1.15; overflow-wrap: anywhere; }
+        .kpi span { display: block; margin-top: 2px; font-size: 11px; color: var(--dim); }
+        .kpi.ok b { color: var(--pl); }
+        .kpi.pend b { color: var(--ouro); }
+
+        /* Filtros */
+        .toolbar { display: grid; gap: 10px; margin-bottom: 14px; }
+        .busca {
+            width: 100%; min-width: 0; padding: 12px 14px; font-size: 16px; color: var(--txt);
+            background: var(--fundo); border: 1px solid var(--line); border-radius: 12px; outline: none;
+        }
+        .busca::placeholder { color: #64748b; }
+        .busca:focus { border-color: var(--pl); box-shadow: 0 0 0 3px rgba(38,208,139,0.15); }
+        .filtros { display: grid; gap: 8px; }
+        .seg { display: flex; width: 100%; min-width: 0; padding: 3px; gap: 2px; background: var(--fundo); border: 1px solid var(--line); border-radius: 999px; }
+        .seg button {
+            flex: 1 1 0; min-width: 0; padding: 9px 6px; border: none; border-radius: 999px; background: transparent; color: var(--dim);
+            font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .seg button.on { background: rgba(38,208,139,0.16); color: var(--pl); }
+        .seg button.on.pend { background: rgba(243,201,79,0.16); color: var(--ouro); }
+        .resumo { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: var(--dim); }
+        .btn-link { background: transparent; border: none; color: var(--pl); font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 8px 4px; min-height: 36px; }
+
+        /* Tags */
+        .tag { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+        .tag.pago { color: var(--pl); background: rgba(38,208,139,0.16); border: 1px solid rgba(38,208,139,0.7); }
+        .tag.pend { color: var(--ouro); background: rgba(243,201,79,0.14); border: 1px solid rgba(243,201,79,0.6); }
+        .tag.neutra { color: var(--dim); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10); }
+        .chip { display: inline-block; max-width: 100%; font-size: 11.5px; color: var(--dim); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); padding: 3px 9px; border-radius: 999px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .chip.valor { color: var(--txt); font-weight: 700; }
+
+        /* Participante */
+        .part { margin-bottom: 14px; border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,0.025); overflow: hidden; }
+        .part-cab { display: flex; align-items: stretch; }
+        .part-toggle {
+            flex: 1; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 12px; align-items: center;
+            padding: 14px; text-align: left; color: inherit; background: transparent; border: none; cursor: pointer;
+        }
+        .part-toggle:hover { background: rgba(255,255,255,0.025); }
+        .ini { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 19px; font-weight: 900; color: #3a2a00; background: linear-gradient(180deg, #fff0a6, #e8bb3a); box-shadow: 0 3px 8px rgba(0,0,0,0.35); }
+        .part-id { min-width: 0; display: block; }
+        .part-nome { display: block; font-size: 17px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+        .part-fone { display: block; margin-top: 2px; font-size: 12.5px; color: var(--dim); }
+        .seta { grid-column: 3; color: var(--dim); font-size: 16px; transition: transform .2s; }
+        .part.fechado .seta { transform: rotate(-90deg); }
+        .part-tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .part-valor { font-size: 12.5px; font-weight: 700; color: var(--txt); }
+        .wa { flex: none; width: 54px; display: grid; place-items: center; font-size: 20px; text-decoration: none; color: var(--pl); border-left: 1px solid var(--line); }
+        .wa:hover { background: rgba(38,208,139,0.10); }
+        .part-corpo { display: grid; gap: 10px; padding: 0 12px 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+        .part.fechado .part-corpo { display: none; }
+
+        /* Registro (uma compra do participante) */
+        .reg { --c: var(--pl); --cbg: rgba(38,208,139,0.09); --cbd: rgba(38,208,139,0.40);
+               display: grid; gap: 12px; min-width: 0; padding: 12px 12px 12px 14px; border-radius: 16px;
+               background: rgba(15,23,42,0.45); border: 1px solid rgba(255,255,255,0.07); border-left: 4px solid var(--c); }
+        .reg.pend { --c: var(--ouro); --cbg: rgba(243,201,79,0.08); --cbd: rgba(243,201,79,0.38); }
+        .reg-main { min-width: 0; display: grid; gap: 10px; align-content: start; }
+        .reg-topo { display: grid; gap: 6px; }
+        .reg-data { font-size: 12.5px; color: var(--dim); }
+        .reg-data b { color: var(--txt); margin-right: 6px; }
+        .reg-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .reg-digitado { font-size: 12px; color: var(--dim); overflow-wrap: anywhere; }
+        .cotas { display: grid; gap: 8px; }
+        .cota-t { margin-bottom: 4px; font-size: 10.5px; font-weight: 800; letter-spacing: 1.4px; color: var(--c); }
+        .jogos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px; }
+        .jg { min-width: 0; display: flex; align-items: center; gap: 8px; padding: 7px 10px; background: var(--cbg); border: 1px solid var(--cbd); border-radius: 10px; }
+        .jg-n { font-size: 10px; font-weight: 800; color: var(--c); }
+        .jg-d { font-size: 14px; font-weight: 700; letter-spacing: .5px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+        .sem-jogos { font-size: 12.5px; color: var(--dim); }
+
+        .reg-acoes { display: grid; gap: 8px; align-content: start; min-width: 0; }
+        .acoes-linha { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; }
+        .sel-status { min-width: 0; min-height: 44px; padding: 10px 12px; font-size: 16px; font-weight: 700; color: #fff; background: var(--fundo); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+        .sel-status[data-v="Pago"] { border-color: rgba(38,208,139,0.7); color: var(--pl); }
+        .sel-status[data-v="Pendente"] { border-color: rgba(243,201,79,0.6); color: var(--ouro); }
+        .btn-salvar { min-height: 44px; padding: 10px 16px; border: none; border-radius: 12px; cursor: pointer; font-size: 13px; font-weight: 800; letter-spacing: .4px; color: #fff; background: linear-gradient(180deg, #26c98a, #209869); }
+        .btn-salvar:hover:not(:disabled) { background: linear-gradient(180deg, #34dc9b, #26b77f); }
+        .btn-salvar:disabled { opacity: .35; cursor: not-allowed; filter: grayscale(.6); }
+        .btn-del { min-width: 44px; min-height: 44px; padding: 10px; border-radius: 12px; cursor: pointer; color: var(--erro); background: rgba(239,68,68,0.10); border: 1px solid rgba(239,68,68,0.25); }
+        .btn-del:hover { background: #ef4444; color: #fff; }
+        .ocupado .btn-salvar, .ocupado .btn-del { pointer-events: none; opacity: .5; }
+        details.edit summary { cursor: pointer; padding: 6px 2px; font-size: 12.5px; font-weight: 700; color: var(--dim); list-style: none; }
+        details.edit summary::-webkit-details-marker { display: none; }
+        details.edit summary::before { content: "✏️ "; }
+        .edit-campos { display: grid; gap: 8px; margin-top: 6px; }
+        .lbl { display: block; font-size: 11.5px; color: var(--dim); }
+        .inp { display: block; width: 100%; min-width: 0; margin-top: 4px; padding: 10px 12px; font-size: 16px; color: #fff; background: var(--fundo); border: 1px solid var(--line); border-radius: 12px; outline: none; }
+        .inp:focus { border-color: var(--pl); }
+
+        .vazio { text-align: center; padding: 44px 12px; color: var(--dim); }
+        .vazio button { margin-top: 12px; }
+
+        /* Aviso */
+        #toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); z-index: 10000; max-width: min(92vw, 460px); padding: 12px 16px; border-radius: 14px; font-size: 14px; font-weight: 600; text-align: center; background: #0f172a; color: var(--txt); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,0.5); opacity: 0; pointer-events: none; }
+        #toast.mostra { opacity: 1; transform: translate(-50%, 0); }
+        #toast.ok { border-color: rgba(38,208,139,0.7); }
+        #toast.erro { border-color: rgba(248,113,113,0.7); }
+
         footer { text-align: center; padding: 20px; margin-top: auto; }
+
+        @media (min-width: 760px) {
+            .adm { padding: 24px 24px; }
+            .kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+            .filtros { grid-template-columns: 1fr 1fr; }
+            .part-toggle { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+            .part-tags { grid-column: 3; grid-row: 1; justify-content: flex-end; }
+            .seta { grid-column: 4; grid-row: 1; }
+            .edit-campos { grid-template-columns: 1fr 1fr; }
+        }
+        @media (min-width: 900px) {
+            .reg { grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; }
+        }
+        @media (max-width: 420px) {
+            .adm { padding: 14px 10px; border-radius: 20px; }
+            .kpi b { font-size: 19px; }
+            .part-toggle { padding: 12px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
     </style>
 </head>
 <body>
@@ -177,44 +283,55 @@
 </div>
 
 <div id="admin-panel">
-    <div class="container">
-        <div class="header">
-            <h2 class="gradient-text">Dashboard Admin</h2>
-            <button class="btn-refresh" onclick="carregar()">
+    <div class="adm">
+        <header class="adm-topo">
+            <div class="adm-marca">
+                <h2 class="gradient-text">Dashboard Admin</h2>
+                <span class="adm-sub">Bolão · Pagamentos e jogos</span>
+            </div>
+            <button class="btn-refresh" id="btnAtualizar" type="button">
                 <span id="refresh-icon">🔄</span> ATUALIZAR LISTA
             </button>
-        </div>
+        </header>
 
-        <div class="table-wrapper">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Data e Hora</th>
-                        <th>Apostador</th>
-                        <th>Cotas</th>
-                        <th>Status</th>
-                        <th style="text-align: center;">Gerenciar</th>
-                    </tr>
-                </thead>
-                <tbody id="tabelaCorpo">
-                    <tr><td colspan="5" class="loading">Sincronizando registros...</td></tr>
-                </tbody>
-            </table>
-        </div>
+        <section class="kpis" id="kpis" aria-label="Indicadores"></section>
+
+        <section class="toolbar" aria-label="Filtros">
+            <input type="search" id="busca" class="busca" placeholder="Buscar participante, telefone, ID ou dezenas…" autocomplete="off" aria-label="Buscar">
+            <div class="filtros">
+                <div class="seg" id="segStatus" role="group" aria-label="Filtrar por pagamento">
+                    <button type="button" data-v="todos" class="on">Todos <span id="cTodos"></span></button>
+                    <button type="button" data-v="pagos">Pagos <span id="cPagos"></span></button>
+                    <button type="button" data-v="pendentes" class="pend">Pendentes <span id="cPend"></span></button>
+                </div>
+                <div class="seg" id="segPagto" role="group" aria-label="Filtrar por forma de pagamento">
+                    <button type="button" data-v="todos" class="on">Qualquer forma</button>
+                    <button type="button" data-v="PIX">PIX</button>
+                    <button type="button" data-v="DINHEIRO">Dinheiro</button>
+                </div>
+            </div>
+            <div class="resumo">
+                <span id="resumoFiltro"></span>
+                <button type="button" class="btn-link" id="btnRecolher">Recolher todos</button>
+            </div>
+        </section>
+
+        <main id="lista"><div class="vazio">Sincronizando registros...</div></main>
     </div>
 
     <footer>
-        <p style="color: var(--text-dim); font-size: 0.8rem;">&copy; 2025 | Maciel Poppe</p>
+        <p style="color: var(--dim); font-size: 0.8rem;">&copy; 2025 | Maciel Poppe</p>
     </footer>
 </div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQqRn2UM1-LtduEkKe9_E0K6jnVJZFL0WVS4uD1HpGvYdR2JTJyb9tg3EFTg8fx6NI9Q/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzilkVriSoMAl0S1ynGwdknMgK61bnEp_EtlHgJBzvY0FxeVcGX0NlkY-SxCZv1-IbF6g/exec";
 
     function verificarSenha() {
         const p = document.getElementById('pass').value;
         // Senha real continua sendo 1805
-        if (p === "@1805") {
+        if (p === "@1805#") {
             document.getElementById('login-screen').style.opacity = '0';
             document.getElementById('login-screen').style.pointerEvents = 'none';
             setTimeout(() => {
@@ -225,64 +342,352 @@
         }
     }
 
-    async function carregar() {
-        const corpo = document.getElementById('tabelaCorpo');
-        const icon = document.getElementById('refresh-icon');
-        icon.classList.add('spin');
-        corpo.innerHTML = "<tr><td colspan='5' class='loading'>Sincronizando com a nuvem...</td></tr>";
-        
-        try {
-            const response = await fetch(`${SCRIPT_URL}?action=read`);
-            const dados = await response.json();
-            corpo.innerHTML = "";
-            dados.forEach((row, index) => {
-                const dataObj = new Date(row[0]);
-                const dataF = dataObj.toLocaleDateString('pt-BR');
-                const horaF = dataObj.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    /* ================= PAINEL ADMIN ================= */
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const norm = s => String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const plural = (n, s, p) => n === 1 ? s : p;
+    const pad3 = n => String(n).padStart(3, '0');
+    const brl = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 2 });
+    const digitos = t => { const d = String(t || '').replace(/\D/g, ''); return d.length > 11 ? d.slice(-11) : d; };
+    const fmtFone = d => d.length === 11 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`
+                       : d.length === 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}` : d;
+    const nomeCompleto = r => `${r.nome} ${r.sobrenome}`.trim();
 
-                const tr = document.createElement('tr');
-                tr.className = "row-item";
-                tr.innerHTML = `
-                    <td data-label="Data/Hora" class="data-hora"><b>${dataF}</b>${horaF}</td>
-                    <td data-label="Nome"><input type="text" class="input-nome" id="nome-${index}" value="${row[1]}"></td>
-                    <td data-label="Cotas" style="font-weight: 700; color: var(--primary-light)">${row[3]}</td>
-                    <td data-label="Status">
-                        <select class="select-status" id="status-${index}">
-                            <option value="Pendente" ${row[6] === 'Pendente' ? 'selected' : ''}>Pendente</option>
-                            <option value="Pago" ${row[6] === 'Pago' ? 'selected' : ''}>Pago</option>
-                        </select>
-                    </td>
-                    <td class="actions">
-                        <button class="btn-salvar" onclick="confirmarAlteracao(${index})">SALVAR</button>
-                        <button class="btn-del" onclick="excluir(${index})">🗑️</button>
-                    </td>
-                `;
-                corpo.appendChild(tr);
+    let REG = [];            // um item por linha da planilha; idx = posição (a mesma usada em update/delete)
+    let GRUPOS = [];         // um item por participante (telefone)
+    const estado = { status: 'todos', pagto: 'todos', busca: '' };
+    const fechados = new Set();
+    let rascunho = {};       // edições ainda não salvas, por idx
+    let primeiraCarga = true, carregando = false, ocupado = false, toastTimer = null;
+
+    function toast(msg, tipo) {
+        const t = $('toast');
+        t.textContent = msg; t.className = (tipo || '') + ' mostra';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { t.classList.remove('mostra'); }, 3200);
+    }
+
+    /* ---------- Dados ---------- */
+    function montarRegistros(rows) {
+        return rows.map((row, idx) => {
+            const d = new Date(row[0]);
+            const jogos = String(row[5] || '').split('|')
+                .map(j => (String(j).match(/\d+/g) || []).map(n => n.padStart(2, '0')).join(' '))
+                .filter(Boolean);
+            const nCotas = parseInt(row[3], 10) || 0;
+            const porCota = (nCotas > 0 && jogos.length % nCotas === 0) ? jogos.length / nCotas : 3;
+            const cotasLista = [];
+            for (let i = 0; i < jogos.length; i += porCota) cotasLista.push(jogos.slice(i, i + porCota));
+            const status = String(row[6] || 'Pendente').trim();
+            return {
+                idx, raw: row,
+                data: isNaN(d) ? null : d,
+                nome: String(row[1] || '').trim(),
+                sobrenome: String(row[7] || '').trim(),
+                telD: digitos(row[2]),
+                cotas: nCotas,
+                valor: Number(row[4]) || 0,
+                jogos, cotasLista, numCotas: [],
+                status: status.toLowerCase() === 'pago' ? 'Pago' : 'Pendente',
+                pago: status.toLowerCase() === 'pago',
+                pagto: String(row[8] || '').trim(),
+                id: String(row[9] || '').trim(),
+                vazio: !String(row[1] || '').trim() && !jogos.length
+            };
+        });
+    }
+
+    function agrupar() {
+        const mapa = new Map();
+        REG.forEach(r => {
+            if (r.vazio) return;
+            const key = r.telD ? 'tel:' + r.telD : 'nome:' + norm(nomeCompleto(r));
+            if (!mapa.has(key)) mapa.set(key, { key, telD: r.telD, regs: [] });
+            mapa.get(key).regs.push(r);
+        });
+        const tempo = r => r.data ? r.data.getTime() : Infinity;
+        GRUPOS = Array.from(mapa.values());
+        GRUPOS.forEach(g => {
+            g.regs.sort((a, b) => (tempo(a) === tempo(b) ? 0 : tempo(a) < tempo(b) ? -1 : 1) || a.idx - b.idx);
+            g.nome = nomeCompleto(g.regs[0]) || 'Sem nome';
+            let n = 0;
+            g.regs.forEach(r => {
+                r.numCotas = r.cotasLista.map(() => ++n);
+                r.hay = norm(`${g.nome} ${nomeCompleto(r)} ${r.telD} ${r.id} ${r.pagto} ${r.jogos.join(' ')}`);
             });
+        });
+        GRUPOS.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' }) || a.key.localeCompare(b.key));
+    }
+
+    /* ---------- Carregamento ---------- */
+    async function carregar() {
+        if (carregando) return;
+        carregando = true;
+        $('refresh-icon').classList.add('spin');
+        if (!REG.length) $('lista').innerHTML = '<div class="vazio">Sincronizando com a nuvem...</div>';
+        try {
+            const resp = await fetch(`${SCRIPT_URL}?action=read`);
+            const dados = await resp.json();
+            if (!Array.isArray(dados)) throw new Error('resposta inválida');
+            REG = montarRegistros(dados);
+            rascunho = {};
+            agrupar();
+            if (primeiraCarga) {
+                primeiraCarga = false;
+                if (GRUPOS.length > 10) GRUPOS.forEach(g => fechados.add(g.key));
+            }
+            renderTudo();
         } catch (error) {
-            corpo.innerHTML = "<tr><td colspan='5' class='loading' style='color:var(--danger)'>Falha na conexão.</td></tr>";
-        } finally { icon.classList.remove('spin'); }
-    }
-
-    function confirmarAlteracao(linha) {
-        const nome = document.getElementById(`nome-${linha}`).value;
-        const status = document.getElementById(`status-${linha}`).value;
-        if (!confirm(`Deseja salvar as alterações de "${nome}"?`)) return;
-        new Image().src = `${SCRIPT_URL}?action=update&linha=${linha}&coluna=1&valor=${encodeURIComponent(nome)}`;
-        setTimeout(() => {
-            new Image().src = `${SCRIPT_URL}?action=update&linha=${linha}&coluna=6&valor=${status}`;
-            alert("✅ Dados salvos com sucesso!");
-            carregar();
-        }, 400);
-    }
-
-    function excluir(linha) {
-        const nome = document.getElementById(`nome-${linha}`).value;
-        if (confirm(`⚠️ deseja realmente excluir a aposta de "${nome}"?`)) {
-            new Image().src = `${SCRIPT_URL}?action=delete&linha=${linha}`;
-            setTimeout(() => { alert("🗑️ Registro removido!"); carregar(); }, 500);
+            if (!REG.length) {
+                $('lista').innerHTML = '<div class="vazio" style="color:var(--erro)">Falha na conexão.<br><button type="button" class="btn-refresh" id="btnTentar">TENTAR NOVAMENTE</button></div>';
+                $('btnTentar').onclick = carregar;
+            } else toast('Falha ao atualizar. Tente novamente.', 'erro');
+        } finally {
+            $('refresh-icon').classList.remove('spin');
+            carregando = false;
         }
     }
+
+    function pedirAtualizar() {
+        if (Object.keys(rascunho).length && !confirm('Há alterações não salvas. Atualizar mesmo assim?')) return;
+        carregar();
+    }
+
+    /* ---------- Renderização ---------- */
+    function renderTudo() { renderKpis(); renderLista(); }
+
+    function renderKpis() {
+        const v = REG.filter(r => !r.vazio);
+        const soma = (arr, f) => arr.reduce((s, r) => s + f(r), 0);
+        const pagos = v.filter(r => r.pago), pend = v.filter(r => !r.pago);
+        const cP = soma(pagos, r => r.cotas), cN = soma(pend, r => r.cotas);
+        const vP = soma(pagos, r => r.valor), vN = soma(pend, r => r.valor);
+        const vT = vP + vN;
+        const pct = x => vT > 0 ? Math.round(x / vT * 100) : 0;
+        $('kpis').innerHTML = `
+            <div class="kpi"><small>Participantes</small><b>${GRUPOS.length}</b><span>${v.length} ${plural(v.length, 'registro', 'registros')}</span></div>
+            <div class="kpi"><small>Cotas</small><b>${cP + cN}</b><span>${brl(vT)} no total</span></div>
+            <div class="kpi ok"><small>Cotas pagas</small><b>${cP}</b><span>${pagos.length} ${plural(pagos.length, 'registro', 'registros')}</span></div>
+            <div class="kpi pend"><small>Cotas pendentes</small><b>${cN}</b><span>${pend.length} ${plural(pend.length, 'registro', 'registros')}</span></div>
+            <div class="kpi ok"><small>Recebido</small><b>${brl(vP)}</b><span>${pct(vP)}% do total</span></div>
+            <div class="kpi pend"><small>A receber</small><b>${brl(vN)}</b><span>${pct(vN)}% do total</span></div>`;
+        $('cTodos').textContent = cP + cN; $('cPagos').textContent = cP; $('cPend').textContent = cN;
+    }
+
+    function htmlReg(r, g) {
+        const rs = rascunho[r.idx];
+        const vNome = rs ? rs.nome : r.nome, vSob = rs ? rs.sobrenome : r.sobrenome, vSt = rs ? rs.status : r.status;
+        const dataF = r.data ? `<b>${r.data.toLocaleDateString('pt-BR')}</b>${r.data.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}` : '<b>—</b>';
+        const digitado = nomeCompleto(r) !== g.nome ? `<div class="reg-digitado">Digitado como: <b>${esc(nomeCompleto(r))}</b></div>` : '';
+        const cotasHtml = r.cotasLista.length ? r.cotasLista.map((jg, ci) => `
+            <div class="cota"><div class="cota-t">COTA ${pad3(r.numCotas[ci])}</div>
+            <div class="jogos">${jg.map((j, k) => `<div class="jg"><span class="jg-n">J${k + 1}</span><span class="jg-d">${j}</span></div>`).join('')}</div></div>`).join('')
+            : '<div class="sem-jogos">Sem jogos registrados.</div>';
+        return `<article class="reg ${r.pago ? 'pago' : 'pend'}" data-i="${r.idx}">
+            <div class="reg-main">
+                <div class="reg-topo">
+                    <div class="reg-data">${dataF}</div>
+                    <div class="reg-chips">
+                        <span class="tag ${r.pago ? 'pago' : 'pend'}">${r.pago ? '✓ Pago' : '⏳ Pendente'}</span>
+                        <span class="chip">${r.cotas} ${plural(r.cotas, 'cota', 'cotas')}</span>
+                        <span class="chip valor">${brl(r.valor)}</span>
+                        ${r.pagto ? `<span class="chip">${esc(r.pagto)}</span>` : ''}
+                        ${r.id ? `<span class="chip" title="Identificação">${esc(r.id)}</span>` : ''}
+                    </div>
+                    ${digitado}
+                </div>
+                <div class="cotas">${cotasHtml}</div>
+            </div>
+            <div class="reg-acoes">
+                <div class="acoes-linha">
+                    <select class="sel-status" data-v="${vSt}" aria-label="Status do pagamento">
+                        <option value="Pendente" ${vSt === 'Pendente' ? 'selected' : ''}>Pendente</option>
+                        <option value="Pago" ${vSt === 'Pago' ? 'selected' : ''}>Pago</option>
+                    </select>
+                    <button type="button" class="btn-salvar" data-a="salvar" data-i="${r.idx}" ${rs ? '' : 'disabled'}>SALVAR</button>
+                    <button type="button" class="btn-del" data-a="excluir" data-i="${r.idx}" aria-label="Excluir registro">🗑️</button>
+                </div>
+                <details class="edit" ${rs && (rs.nome !== r.nome || rs.sobrenome !== r.sobrenome) ? 'open' : ''}>
+                    <summary>Editar nome</summary>
+                    <div class="edit-campos">
+                        <label class="lbl">Nome<input type="text" class="inp f-nome" value="${esc(vNome)}" autocomplete="off"></label>
+                        <label class="lbl">Sobrenome<input type="text" class="inp f-sob" value="${esc(vSob)}" autocomplete="off"></label>
+                    </div>
+                </details>
+            </div>
+        </article>`;
+    }
+
+    function renderLista() {
+        const termos = norm(estado.busca).split(/\s+/).filter(Boolean);
+        const visiveis = [];
+        GRUPOS.forEach(g => {
+            const regs = g.regs.filter(r => {
+                if (estado.status === 'pagos' && !r.pago) return false;
+                if (estado.status === 'pendentes' && r.pago) return false;
+                if (estado.pagto !== 'todos' && r.pagto.toUpperCase() !== estado.pagto) return false;
+                return termos.every(t => r.hay.includes(t));
+            });
+            if (regs.length) visiveis.push({ g, regs });
+        });
+
+        const totCotas = visiveis.reduce((s, v) => s + v.regs.reduce((a, r) => a + r.cotas, 0), 0);
+        $('resumoFiltro').textContent = `${visiveis.length} ${plural(visiveis.length, 'participante', 'participantes')} · ${totCotas} ${plural(totCotas, 'cota', 'cotas')}`;
+        $('btnRecolher').hidden = !visiveis.length;
+        $('btnRecolher').textContent = visiveis.every(v => !fechados.has(v.g.key)) ? 'Recolher todos' : 'Expandir todos';
+
+        if (!visiveis.length) {
+            $('lista').innerHTML = '<div class="vazio">Nenhum registro encontrado com estes filtros.</div>';
+            return;
+        }
+        $('lista').innerHTML = visiveis.map(({ g, regs }) => {
+            const cP = regs.filter(r => r.pago).reduce((s, r) => s + r.cotas, 0);
+            const cN = regs.filter(r => !r.pago).reduce((s, r) => s + r.cotas, 0);
+            const valor = regs.reduce((s, r) => s + r.valor, 0);
+            const fone = fmtFone(g.telD);
+            const wa = g.telD.length >= 10 ? `<a class="wa" href="https://wa.me/55${g.telD}" target="_blank" rel="noopener" aria-label="Abrir WhatsApp de ${esc(g.nome)}" title="WhatsApp">💬</a>` : '';
+            const aberto = !fechados.has(g.key);
+            return `<section class="part${aberto ? '' : ' fechado'}" data-k="${esc(g.key)}">
+                <div class="part-cab">
+                    <button type="button" class="part-toggle" data-a="toggle" aria-expanded="${aberto}">
+                        <span class="ini" aria-hidden="true">${esc(g.nome.charAt(0).toUpperCase())}</span>
+                        <span class="part-id"><span class="part-nome">${esc(g.nome)}</span><span class="part-fone">${fone ? esc(fone) : 'Sem telefone'}</span></span>
+                        <span class="seta" aria-hidden="true">▾</span>
+                        <span class="part-tags">
+                            <span class="tag neutra">${cP + cN} ${plural(cP + cN, 'cota', 'cotas')}</span>
+                            ${cP ? `<span class="tag pago">${cP} ${plural(cP, 'paga', 'pagas')}</span>` : ''}
+                            ${cN ? `<span class="tag pend">${cN} ${plural(cN, 'pendente', 'pendentes')}</span>` : ''}
+                            <span class="part-valor">${brl(valor)}</span>
+                        </span>
+                    </button>${wa}
+                </div>
+                <div class="part-corpo">${regs.map(r => htmlReg(r, g)).join('')}</div>
+            </section>`;
+        }).join('');
+    }
+
+    /* ---------- Edição (mesmas ações do painel anterior: update / delete) ---------- */
+    function lerCampos(art) {
+        return {
+            nome: art.querySelector('.f-nome').value.trim(),
+            sobrenome: art.querySelector('.f-sob').value.trim(),
+            status: art.querySelector('.sel-status').value
+        };
+    }
+
+    function atualizarSujo(art) {
+        const idx = Number(art.dataset.i), r = REG[idx], c = lerCampos(art);
+        const mudou = c.nome !== r.nome || c.sobrenome !== r.sobrenome || c.status !== r.status;
+        if (mudou) rascunho[idx] = c; else delete rascunho[idx];
+        art.querySelector('.btn-salvar').disabled = !mudou;
+        art.querySelector('.sel-status').dataset.v = c.status;
+    }
+
+    async function chamar(qs) {
+        const resp = await fetch(`${SCRIPT_URL}?${qs}`);
+        return await resp.json();
+    }
+
+    // Garante que a linha da planilha ainda é a mesma que está na tela (evita alterar/excluir a linha errada)
+    async function conferirLinha(idx) {
+        const rows = await chamar('action=read');
+        const atual = Array.isArray(rows) ? rows[idx] : null, r = REG[idx];
+        const ok = atual && String(atual[0]) === String(r.raw[0]) && String(atual[2]) === String(r.raw[2]) && String(atual[5]) === String(r.raw[5]);
+        if (!ok) {
+            toast('A planilha mudou desde o último carregamento. Lista atualizada: repita a ação.', 'erro');
+            await carregar();
+            return false;
+        }
+        return true;
+    }
+
+    async function executar(fn) {
+        if (ocupado) return;
+        ocupado = true; $('lista').classList.add('ocupado');
+        try { await fn(); }
+        catch (e) { toast('Não foi possível concluir. Atualize a lista e confira o registro.', 'erro'); }
+        finally { ocupado = false; $('lista').classList.remove('ocupado'); }
+    }
+
+    function salvar(idx) {
+        const art = document.querySelector(`.reg[data-i="${idx}"]`);
+        if (!art) return;
+        const r = REG[idx], c = lerCampos(art);
+        if (!c.nome) { toast('Informe o nome do participante.', 'erro'); return; }
+        const mudancas = [];
+        if (c.nome !== r.nome) mudancas.push([1, c.nome]);
+        if (c.sobrenome !== r.sobrenome) mudancas.push([7, c.sobrenome]);
+        if (c.status !== r.status) mudancas.push([6, c.status]);
+        if (!mudancas.length) { toast('Nenhuma alteração para salvar.'); return; }
+        if (!confirm(`Deseja salvar as alterações de "${`${c.nome} ${c.sobrenome}`.trim()}"?`)) return;
+        executar(async () => {
+            if (!await conferirLinha(idx)) return;
+            for (const [col, val] of mudancas) {
+                const j = await chamar(`action=update&linha=${idx}&coluna=${col}&valor=${encodeURIComponent(val)}`);
+                if (j.result !== 'sucesso') throw new Error('falha ao salvar');
+            }
+            toast('✅ Dados salvos com sucesso!', 'ok');
+            await carregar();
+        });
+    }
+
+    function excluir(idx) {
+        const r = REG[idx];
+        if (!confirm(`⚠️ deseja realmente excluir a aposta de "${nomeCompleto(r)}"?`)) return;
+        executar(async () => {
+            if (!await conferirLinha(idx)) return;
+            const j = await chamar(`action=delete&linha=${idx}`);
+            if (j.result !== 'apagado') throw new Error('falha ao excluir');
+            toast('🗑️ Registro removido!', 'ok');
+            await carregar();
+        });
+    }
+
+    /* ---------- Eventos ---------- */
+    $('btnAtualizar').addEventListener('click', pedirAtualizar);
+
+    $('busca').addEventListener('input', e => {
+        const antes = estado.busca.trim();
+        estado.busca = e.target.value;
+        if (!antes && estado.busca.trim()) fechados.clear();   // ao buscar, abre todos
+        renderLista();
+    });
+
+    function ligarSeg(id, chave) {
+        $(id).addEventListener('click', e => {
+            const b = e.target.closest('button'); if (!b) return;
+            estado[chave] = b.dataset.v;
+            $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+            renderLista();
+        });
+    }
+    ligarSeg('segStatus', 'status');
+    ligarSeg('segPagto', 'pagto');
+
+    $('btnRecolher').addEventListener('click', () => {
+        const chaves = Array.from(document.querySelectorAll('.part')).map(p => p.dataset.k);
+        const todosAbertos = chaves.every(k => !fechados.has(k));
+        chaves.forEach(k => todosAbertos ? fechados.add(k) : fechados.delete(k));
+        renderLista();
+    });
+
+    $('lista').addEventListener('click', e => {
+        const el = e.target.closest('[data-a]'); if (!el) return;
+        const acao = el.dataset.a;
+        if (acao === 'toggle') {
+            const sec = el.closest('.part'), k = sec.dataset.k;
+            const fechar = !sec.classList.contains('fechado');
+            sec.classList.toggle('fechado', fechar);
+            el.setAttribute('aria-expanded', String(!fechar));
+            if (fechar) fechados.add(k); else fechados.delete(k);
+            $('btnRecolher').textContent = Array.from(document.querySelectorAll('.part')).every(p => !p.classList.contains('fechado')) ? 'Recolher todos' : 'Expandir todos';
+        } else if (acao === 'salvar') salvar(Number(el.dataset.i));
+        else if (acao === 'excluir') excluir(Number(el.dataset.i));
+    });
+    ['input', 'change'].forEach(ev => $('lista').addEventListener(ev, e => {
+        const art = e.target.closest('.reg'); if (art) atualizarSujo(art);
+    }));
 </script>
 </body>
 </html>
